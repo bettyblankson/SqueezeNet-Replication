@@ -1,0 +1,48 @@
+{
+  "dataset": "ImageNette (10 classes, 9,469 train / 3,925 val, 160x160)",
+  "hardware": "NVIDIA Tesla T4 (Kaggle)",
+  "runs": {
+    "vanilla_paper": {
+      "architecture": "vanilla",
+      "recipe": "paper (SGD lr=0.04, momentum=0.9, linear decay)",
+      "top1_accuracy": 0.1068,
+      "top5_accuracy": 0.4961,
+      "macro_f1": 0.0193,
+      "params": 740554,
+      "size_mb": 2.84
+    },
+    "bypass_paper": {
+      "architecture": "bypass",
+      "recipe": "paper (SGD lr=0.04, momentum=0.9, linear decay)",
+      "top1_accuracy": 0.0986,
+      "top5_accuracy": 0.4927,
+      "macro_f1": 0.0179,
+      "params": 740554,
+      "size_mb": 2.84
+    },
+    "vanilla_modern": {
+      "architecture": "vanilla",
+      "recipe": "modern (AdamW lr=1e-3, cosine annealing, label_smoothing=0.1)",
+      "top1_accuracy": 0.7791,
+      "top5_accuracy": 0.9722,
+      "macro_f1": 0.7788,
+      "params": 740554,
+      "size_mb": 2.84
+    },
+    "bypass_modern": {
+      "architecture": "bypass",
+      "recipe": "modern (AdamW lr=1e-3, cosine annealing, label_smoothing=0.1)",
+      "top1_accuracy": 0.8132,
+      "top5_accuracy": 0.9768,
+      "macro_f1": 0.8130,
+      "params": 740554,
+      "size_mb": 2.84
+    }
+  },
+  "comparisons": {
+    "modern_bypass_minus_vanilla_top1_pp": 3.41,
+    "modern_bypass_minus_vanilla_top5_pp": 0.46,
+    "vanilla_modern_minus_paper_top1_pp": 67.24,
+    "bypass_modern_minus_paper_top1_pp": 71.46
+  }
+}
